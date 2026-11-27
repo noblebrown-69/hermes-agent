@@ -1,0 +1,21 @@
+name: web-strip
+title: Hermes Web Strip
+repo: https://github.com/noblebrown-69/hermes-web-strip
+sha: 9546ba7883d701074e51c1dd8a017a775bdc1afa
+description: "A keyless web_extract backend: fetches the page on this machine with httpx, strips HTML to readable text with the Python standard library (no trafilatura), and — when a page is thin or failed — optionally retries once through Jina Reader. X/Twitter URLs go straight to Jina by default. Search is not supported; pair it with any search provider. Includes a dashboard tab with extract metrics and a sample-HTML strip test. Disclosure — the direct path requests only the http/https URLs the agent asks to extract, from this machine, after an SSRF gate; loopback, private, link-local, CGNAT, reserved and cloud-metadata targets are refused even if Hermes security.allow_private_urls is on; redirects are followed manually (at most five hops) and every hop is re-checked before it is dialed; when jina_fallback or x_jina_shortcut is on (both default true), a thin, failed, or X/Twitter URL is retried once at https://r.jina.ai/<url> with no API key, which sends the target URL to Jina AI; unsafe URLs are never sent to Jina; both switches can be turned off for a strictly local extract; the plugin writes nothing to disk; the dashboard overview and sample-HTML test are read-only (the /test API may take a url for a live extract, still writing nothing); no telemetry, no python_dependencies. Unofficial; not affiliated with Jina AI."
+maintainer: noblebrown-69
+tier: community
+category: web
+version: "0.1.0"
+requires_hermes: ">=0.23.0"
+image: "https://raw.githubusercontent.com/noblebrown-69/hermes-web-strip/9546ba7883d701074e51c1dd8a017a775bdc1afa/assets/banner.png"
+screenshots:
+  - "https://raw.githubusercontent.com/noblebrown-69/hermes-web-strip/9546ba7883d701074e51c1dd8a017a775bdc1afa/assets/screenshot-dashboard.png"
+docs_url: "https://github.com/noblebrown-69/hermes-web-strip/blob/9546ba7883d701074e51c1dd8a017a775bdc1afa/README.md"
+readme: true
+platforms: [linux, macos, windows]
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []
